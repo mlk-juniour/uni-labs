@@ -4,7 +4,7 @@
 
 
 #define MIN_SIZE 2
-#define MAX_SIZE 1e100
+#define MAX_SIZE 100
 #define MAX_EPS 1e-1f
 #define MIN_EPS 1e-5f
 #define MAX_ITER 100
@@ -83,7 +83,7 @@ int main(void) {
                 printf("A%d%d:",i+1,j+1);
 
                 if (!scanf("%f",&coefficient)) {
-                    printf("\nInvalid input. Coefficient must be an integer\n");
+                    printf("\nInvalid input. Coefficient must be a float-type number\n");
                     j--;
                     CleanBuffer();
                     continue;
