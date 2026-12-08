@@ -29,6 +29,7 @@ int main() {
     int function_index, decimal_places, chosen, method, min_decimal_places = (int)ceil(-log10(MAX_EPSILON)), max_decimal_places = (int)ceil(-log10(MIN_EPSILON));
     do {
         printf("This program calculates the roots of a nonlinear equation\ncos(y/x)-2*sin(1/x)+1/x = 0\nsin(log(x)) - cos(log(x)) + y *log(x) = 0\n");
+        printf("");
         snprintf(y_prompt, sizeof y_prompt, "y = (from %g to %g): ", LOWER_LIMIT, UPPER_LIMIT);
         y = validate_number(LOWER_LIMIT, UPPER_LIMIT, y_prompt);
         snprintf(epsilon_prompt, sizeof epsilon_prompt, "decimal places = (from %d to %d): ", min_decimal_places, max_decimal_places);
