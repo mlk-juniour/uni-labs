@@ -3,7 +3,7 @@
 #include <string.h>
 #include <time.h>
 
-#define MIN_LINES_COUNT 1
+#define MIN_LINES_COUNT 2
 #define MAX_LINES_COUNT 10
 #define MIN_LINE_LENGTH 1
 #define MAX_LINE_LENGTH 10
@@ -33,7 +33,7 @@ int main(void) {
         }while(linesCount == 0);
 
         do {
-            printf("Enter number of symbols in each line --> (%d to %d)\n", MIN_LINE_LENGTH, MAX_LINE_LENGTH);
+            printf("Enter number of symbols in each line --> (%d to %d)\n", MIN_LINES_COUNT, MAX_LINE_LENGTH);
             symbCount = ValueValidation();
         }while(symbCount == 0);
 
@@ -138,7 +138,7 @@ int ValueValidation(void) {
         return 0;
     }
 
-    if (IsInvalidByLimit(value, MIN_LINE_LENGTH, MAX_LINE_LENGTH, end) == 1) {
+    if (IsInvalidByLimit(value, MIN_LINES_COUNT, MAX_LINE_LENGTH, end) == 1) {
         printf("The value is out of bounds\n");
         printf("\n");
         if (end != '\n') CleanBuffer();
