@@ -15,6 +15,22 @@ void printMenu(void) {
     printf("        10 - inspect FileHeader\n");
 
 }
+
+int menuOption(void) {
+    char nextSymbol, err;
+    int menuOption;
+    do {
+        err = 1;
+        if (!scanf("%d%c", &menuOption, &nextSymbol) || menuOption < 1 || menuOption > 10 || nextSymbol != '\n') {
+            err = 0;
+            printf("Invalid input. Please try again.\n");
+            while (getchar() != '\n');
+        }
+    }while(err != 1);
+
+    return menuOption;
+}
+
 typedef struct record {
     char name[40];
     float square;
@@ -23,5 +39,6 @@ typedef struct record {
 
 int main(void) {
     printMenu();
+    printf("%d",menuOption());
     return 0;
 }
