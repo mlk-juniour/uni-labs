@@ -6,17 +6,6 @@
 #define MAX_VALUE 1e15
 #define PI 3.14159265358979323846
 
-// int validateParam(double parameter) {
-//     char nextSymb;
-//
-//     if (!scanf("%lf%c",&parameter, &nextSymb) || nextSymb != '\n') {
-//         while (getchar() != '\n');
-//         // printf("Invalid input. Try again\n");
-//         return 1;
-//     }
-//     return 0;
-// }
-
 typedef struct {
     double a,b,c,d;
 }circuitParams;
