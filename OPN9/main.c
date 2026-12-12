@@ -10,6 +10,10 @@ void printMenu(void) {
     printf("                    6 - sort record\n");
     printf("                    7 - paste record\n");
     printf("                    8 - delete record\n");
+    printf("                    6 - sort record\n");
+    printf("        9 - Exit the program\n");
+    printf("        10 - inspect FileHeader\n");
+
 }
 typedef struct record {
     char name[40];
