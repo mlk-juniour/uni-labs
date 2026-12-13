@@ -41,7 +41,7 @@ int menuOption(void) {
 
 void createFile(void) {
 
-    printf("Input your filename (max 40 symbols)--> ");
+    printf("Input your filename with .txt at the end (max 40 symbols)--> ");
     char buffer[41];
     fgets(buffer, sizeof buffer, stdin);
     buffer[strcspn(buffer, "\n")] = '\0';
@@ -50,9 +50,23 @@ void createFile(void) {
         printf("Unable to open file for writing.\n");
     }
     fputs("mama papa",fil);
-    rewind(fil);
+    fclose(fil);
 }
 
+void readFile(void) {
+    printf("Which file do you want to read --> ");
+    char buffer[256];
+    fgets(buffer, sizeof buffer, stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+    fil = fopen(buffer, "r");
+    if (fil == NULL) {
+        printf("Unable to open file for reading.\n");
+    }
+    while (fgets(buffer, sizeof buffer, fil) != NULL) {
+        printf("%s", buffer);
+    }
+    fclose(fil);
+}
 int main(void) {
     printMenu();
     // printf("%d",menuOption());
@@ -60,7 +74,11 @@ int main(void) {
         case 0:
             createFile();
             break;
+        case 1:
+            readFile();
+            break;
     }
 
+    // sonya.txt
     return 0;
 }
