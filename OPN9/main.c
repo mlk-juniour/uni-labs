@@ -49,6 +49,9 @@ void createFile(void) {
     if (fil == NULL) {
         printf("Unable to open file for writing.\n");
     }
+    else {
+        printf("File successfully created.\n");
+    }
     fputs("mama papa",fil);
     fclose(fil);
 }
@@ -80,20 +83,55 @@ void deleteFile(void) {
         printf("Unable to delete file.\n");
     }
 }
-int main(void) {
-    printMenu();
-    // printf("%d",menuOption());
-    switch (menuOption()) {
-        case 0:
-            createFile();
-            break;
-        case 1:
-            readFile();
-            break;
-        case 2:
-            deleteFile();
-            break;
+
+void createRecord(void) {
+    printf("In which file do you want to add a record --> ");
+    char buffer[256];
+    fgets(buffer, sizeof buffer, stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+    fil = fopen(buffer, "a");
+    if (fil == NULL) {
+        printf("Unable to open file for writing.\n");
     }
+    else {
+        printf("Enter the region: ");
+        fgets(buffer, sizeof buffer, stdin);
+        fputs(buffer, fil);
+        printf("\n");
+
+        printf("Enter the area: ");
+        fgets(buffer, sizeof buffer, stdin);
+        fputs(buffer, fil);
+        printf("\n");
+
+        printf("Enter the population: ");
+        fgets(buffer, sizeof buffer, stdin);
+        fputs(buffer, fil);
+        printf("\n");
+
+        fclose(fil);
+        printf("Record successfully added.\n");
+    }
+}
+int main(void) {
+    do {
+        printMenu();
+        switch (menuOption()) {
+            case 0:
+                createFile();
+                break;
+            case 1:
+                readFile();
+                break;
+            case 2:
+                deleteFile();
+                break;
+            case 3:
+                createRecord();
+                break;
+        }
+    }while (menuOption() != 9);
+
 
     // sonya.txt
     return 0;
