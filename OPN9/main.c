@@ -67,6 +67,19 @@ void readFile(void) {
     }
     fclose(fil);
 }
+
+void deleteFile(void) {
+    printf("Which file do you want to delete --> ");
+    char buffer[256];
+    fgets(buffer, sizeof buffer, stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+    if (remove(buffer) == 0) {
+        printf("File successfully deleted.\n");
+    }
+    else {
+        printf("Unable to delete file.\n");
+    }
+}
 int main(void) {
     printMenu();
     // printf("%d",menuOption());
@@ -76,6 +89,9 @@ int main(void) {
             break;
         case 1:
             readFile();
+            break;
+        case 2:
+            deleteFile();
             break;
     }
 
