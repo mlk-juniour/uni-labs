@@ -1,5 +1,13 @@
 #include <stdio.h>
+#include <string.h>
 FILE *fil;
+
+typedef struct record {
+    char name[40];
+    float square;
+    float nas;
+}a,*add;
+
 
 void printMenu(void) {
     printf("Menu:\n");
@@ -21,7 +29,7 @@ int menuOption(void) {
     int menuOption;
     do {
         err = 1;
-        if (!scanf("%d%c", &menuOption, &nextSymbol) || menuOption < 1 || menuOption > 10 || nextSymbol != '\n') {
+        if (!scanf("%d%c", &menuOption, &nextSymbol) || menuOption < 0 || menuOption > 10 || nextSymbol != '\n') {
             err = 0;
             printf("Invalid input. Please try again.\n");
             while (getchar() != '\n');
@@ -31,14 +39,28 @@ int menuOption(void) {
     return menuOption;
 }
 
-typedef struct record {
-    char name[40];
-    float square;
-    float nas;
-}a,*add;
+void createFile(void) {
+
+    printf("Input your filename (max 40 symbols)--> ");
+    char buffer[41];
+    fgets(buffer, sizeof buffer, stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
+    fil = fopen(buffer, "w+");
+    if (fil == NULL) {
+        printf("Unable to open file for writing.\n");
+    }
+    fputs("mama papa",fil);
+    rewind(fil);
+}
 
 int main(void) {
     printMenu();
-    printf("%d",menuOption());
+    // printf("%d",menuOption());
+    switch (menuOption()) {
+        case 0:
+            createFile();
+            break;
+    }
+
     return 0;
 }
